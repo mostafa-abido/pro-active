@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Http\Resources\Api;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Storage;
+
+class GalleryImageResource extends JsonResource
+{
+    public function toArray(Request $request): array
+    {
+        return [
+            'id'      => $this->id,
+            'image'   => Storage::disk('public')->url($this->image_path),
+            'caption' => $this->caption,
+            'order'   => $this->order,
+        ];
+    }
+}

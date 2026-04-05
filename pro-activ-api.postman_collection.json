@@ -1,0 +1,377 @@
+{
+  "info": {
+    "_postman_id": "pro-activ-api-collection",
+    "name": "Pro-Activ API",
+    "description": "API collection for the Pro-Activ physiotherapy website.\n\nSet the `base_url` variable to your server URL, e.g. `http://localhost` or `https://pro-activ.de`",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Ping",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/ping",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "ping"]
+            },
+            "description": "Check if the API is alive."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"status\": \"ok\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Settings",
+      "item": [
+        {
+          "name": "Get All Settings (Hero + Home Visit)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/settings",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "settings"]
+            },
+            "description": "Returns Hero section and Home Visit section content.\n\nUsed for the top banner (title, subtitle, CTA button, background image) and the 'Wir sind für Sie da' section."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"data\": {\n    \"hero\": {\n      \"title\": \"Physiotherapie mit Herz und Kompetenz\",\n      \"subtitle\": \"Wir begleiten Sie auf dem Weg zu mehr Gesundheit.\",\n      \"button_text\": \"Termin vereinbaren\",\n      \"button_url\": \"/contact\",\n      \"background_image\": null\n    },\n    \"home_visit\": {\n      \"title\": \"Wir sind für Sie da – zu Hause oder in unserer Praxis\",\n      \"description\": \"Ob in unserer modern ausgestatteten Praxis...\",\n      \"button_text\": \"Jetzt anfragen\",\n      \"button_url\": \"/contact\",\n      \"image\": null\n    }\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Services",
+      "item": [
+        {
+          "name": "Get All Services",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/services",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "services"]
+            },
+            "description": "Returns all active services ordered by the 'order' field.\n\nEach service has: id, title, description, features (array of bullet points), image (full URL), button_text, button_url, order."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"title\": \"KGG – Krankengymnastik am Gerät\",\n      \"description\": \"Gezielte Kräftigung und Stabilisation...\",\n      \"features\": [\n        \"Individuelle Trainingspläne\",\n        \"Moderne Geräteausstattung\",\n        \"Fachkundige Betreuung\",\n        \"Rehabilitation & Prävention\"\n      ],\n      \"image\": null,\n      \"button_text\": \"Mehr erfahren\",\n      \"button_url\": null,\n      \"order\": 1\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Single Service",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/services/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "services", "1"]
+            },
+            "description": "Returns a single active service by ID."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"title\": \"KGG – Krankengymnastik am Gerät\",\n    \"description\": \"Gezielte Kräftigung und Stabilisation...\",\n    \"features\": [\"Individuelle Trainingspläne\"],\n    \"image\": null,\n    \"button_text\": \"Mehr erfahren\",\n    \"button_url\": null,\n    \"order\": 1\n  }\n}"
+            },
+            {
+              "name": "404 Not Found",
+              "status": "Not Found",
+              "code": 404,
+              "body": "{\n  \"message\": \"Not found.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Testimonials",
+      "item": [
+        {
+          "name": "Get All Testimonials",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/testimonials",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "testimonials"]
+            },
+            "description": "Returns all active testimonials ordered by the 'order' field.\n\nEach testimonial has: id, patient_name, content, image (full URL or null), rating (1-5), order."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"patient_name\": \"Maria S.\",\n      \"content\": \"Ich bin sehr zufrieden mit der Behandlung...\",\n      \"image\": null,\n      \"rating\": 5,\n      \"order\": 1\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gallery",
+      "item": [
+        {
+          "name": "Get All Gallery Images",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/gallery",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "gallery"]
+            },
+            "description": "Returns all active gallery images ordered by the 'order' field.\n\nEach image has: id, image (full URL), caption, order."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"image\": \"http://localhost/storage/gallery/photo.jpg\",\n      \"caption\": \"Therapieraum\",\n      \"order\": 1\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Team",
+      "item": [
+        {
+          "name": "Get All Team Members",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/team",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "team"]
+            },
+            "description": "Returns all active team members ordered by 'order'.\n\nEach member: id, name, title, description, image (full URL), order."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"DR/ Gerhard Schröder\",\n      \"title\": \"Physiotherapeut\",\n      \"description\": \"Ich bin staatlich anerkannter Physiotherapeut...\",\n      \"image\": null,\n      \"order\": 1\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FAQ",
+      "item": [
+        {
+          "name": "Get All FAQ Items",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/faq",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "faq"]
+            },
+            "description": "Returns all active FAQ items ordered by 'order'.\n\nEach item: id, question, answer, order."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"question\": \"Gibt es eine kostenlose Erstberatung?\",\n      \"answer\": \"Ja, wir bieten...\",\n      \"order\": 1\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Pages",
+      "item": [
+        {
+          "name": "Get Karriere Page",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/pages/karriere",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "pages", "karriere"]
+            },
+            "description": "Returns career page data:\n- requirements: array of bullet point strings\n- benefits_title: section title\n- benefits: array of {title, icon} cards"
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"data\": {\n    \"requirements\": [\"Abgeschlossene Ausbildung\", \"Rückenschmerzen\"],\n    \"benefits_title\": \"Deine Benefits\",\n    \"benefits\": [\n      { \"title\": \"Faire Bezahlung\", \"icon\": \"💰\" },\n      { \"title\": \"Flexible Arbeitszeiten\", \"icon\": \"🕐\" }\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Datenschutz Page",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/pages/datenschutz",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "pages", "datenschutz"]
+            },
+            "description": "Returns the privacy policy HTML content."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"data\": {\n    \"content\": \"<h2>Datenschutz</h2><p>...</p>\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Impressum Page",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/pages/impressum",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "pages", "impressum"]
+            },
+            "description": "Returns the legal notice HTML content."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"data\": {\n    \"content\": \"<h2>Impressum</h2><p>...</p>\"\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Contact",
+      "item": [
+        {
+          "name": "Get Contact Info",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/contact",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "contact"]
+            },
+            "description": "Returns contact information: address, phone, email, opening hours, and social links."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"data\": {\n    \"address\": \"Musterstraße 1, 12345 Berlin\",\n    \"phone\": \"+49 30 123456789\",\n    \"email\": \"info@pro-activ.de\",\n    \"opening_hours\": [\n      { \"day\": \"Montag – Freitag\", \"hours\": \"08:00 – 20:00 Uhr\" },\n      { \"day\": \"Samstag\", \"hours\": \"09:00 – 14:00 Uhr\" },\n      { \"day\": \"Sonntag\", \"hours\": \"Geschlossen\" }\n    ],\n    \"social_links\": {\n      \"facebook\": \"\",\n      \"instagram\": \"\",\n      \"youtube\": \"\"\n    }\n  }\n}"
+            },
+            {
+              "name": "404 Not Found",
+              "status": "Not Found",
+              "code": 404,
+              "body": "{\n  \"message\": \"Contact info not configured yet.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Submit Contact Form",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/contact/submit",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "contact", "submit"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\":    \"Max Müller\",\n  \"email\":   \"max@example.com\",\n  \"phone\":   \"+49 170 1234567\",\n  \"subject\": \"Terminanfrage\",\n  \"message\": \"Ich würde gerne einen Termin vereinbaren.\"\n}",
+              "options": {
+                "raw": { "language": "json" }
+              }
+            },
+            "description": "Submits the contact form from the website.\n\n**Required:** name, email, message\n**Optional:** phone, subject\n\nReturns 200 on success, 422 on validation error."
+          },
+          "response": [
+            {
+              "name": "200 Success",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"message\": \"Your message has been sent successfully.\"\n}"
+            },
+            {
+              "name": "422 Validation Error",
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "body": "{\n  \"message\": \"Validation failed.\",\n  \"errors\": {\n    \"email\": [\"The email field must be a valid email address.\"]\n  }\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

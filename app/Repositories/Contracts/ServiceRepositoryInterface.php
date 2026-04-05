@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Repositories\Contracts;
+
+use App\DTOs\ServiceDTO;
+use App\Models\Service;
+use Illuminate\Database\Eloquent\Collection;
+
+interface ServiceRepositoryInterface
+{
+    public function all(): Collection;
+
+    public function allActive(): Collection;
+
+    public function find(int $id): ?Service;
+
+    public function create(ServiceDTO $dto): Service;
+
+    public function update(int $id, ServiceDTO $dto): Service;
+
+    public function delete(int $id): bool;
+
+    public function reorder(array $orderedIds): void;
+}
