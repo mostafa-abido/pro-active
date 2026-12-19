@@ -12,6 +12,7 @@ class ContactInfoResource extends JsonResource
         return [
             'address'       => $this->address,
             'phone'         => $this->phone,
+            'whatsapp'      => $this->whatsapp,
             'email'         => $this->email,
             'opening_hours' => $this->opening_hours ?? [],
             'social_links'  => $this->social_links ?? [],

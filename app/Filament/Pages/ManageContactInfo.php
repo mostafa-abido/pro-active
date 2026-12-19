@@ -46,10 +46,15 @@ class ManageContactInfo extends Page implements Forms\Contracts\HasForms
                         ->tel()
                         ->maxLength(50),
 
+                    Forms\Components\TextInput::make('whatsapp')
+                        ->label('WhatsApp')
+                        ->tel()
+                        ->maxLength(50),
+
                     Forms\Components\TextInput::make('email')
                         ->email()
                         ->maxLength(255),
-                ])->columns(2),
+                ])->columns(3),
 
                 Forms\Components\Section::make('Opening Hours')->schema([
                     Forms\Components\Repeater::make('opening_hours')

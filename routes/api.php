@@ -39,7 +39,7 @@ Route::prefix('v1')->group(function () {
     Route::get('gallery', [GalleryController::class, 'index']);
 
     // ── Contact Info ──────────────────────────────────────────────────────
-    // GET  /api/v1/contact         → address, phone, email, opening hours, social links
+    // GET  /api/v1/contact         → address, phone, whatsapp, email, opening hours, social links
     // POST /api/v1/contact/submit  → contact form submission from website
     Route::get('contact',        [ContactController::class, 'show']);
     Route::post('contact/submit', [ContactController::class, 'submit']);

@@ -14,6 +14,7 @@ class ContactInfo extends Model
     protected $fillable = [
         'address',
         'phone',
+        'whatsapp',
         'email',
         'opening_hours',
         'social_links',
